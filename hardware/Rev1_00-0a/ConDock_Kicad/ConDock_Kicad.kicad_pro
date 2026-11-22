@@ -63,14 +63,23 @@
           "min_clearance": 0.25,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 3,
+          "pad_connection": 1,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.25,
+          "thermal_relief_gap": 0.15,
           "thermal_relief_spoke_width": 0.25
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "copper_edge_clearance|110079934|38023303|47d31e1e-5b48-4ae6-b6ea-bcfdd1cf2d4c|2be1ee0d-d6e1-4a33-a683-d818a01a915f",
+          ""
+        ],
+        [
+          "copper_edge_clearance|111354934|39328303|47d31e1e-5b48-4ae6-b6ea-bcfdd1cf2d4c|e8fc2356-6adf-4df8-9d06-0689e0240034",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -114,7 +123,7 @@
         "padstack": "warning",
         "pth_inside_courtyard": "error",
         "shorting_items": "error",
-        "silk_edge_clearance": "warning",
+        "silk_edge_clearance": "ignore",
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
@@ -140,21 +149,21 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.1524,
+        "min_clearance": 0.1,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.25,
-        "min_hole_to_hole": 0.3,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.2,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
         "min_silk_clearance": 0.0,
-        "min_text_height": 0.8,
+        "min_text_height": 0.5,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.1524,
-        "min_via_annular_width": 0.2,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.1,
+        "min_via_annular_width": 0.1,
         "min_via_diameter": 0.6,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
@@ -499,7 +508,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.1524,
+        "clearance": 0.1,
         "diff_pair_gap": 0.5,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.5,
@@ -510,7 +519,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1524,
+        "track_width": 0.1,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -567,18 +576,6 @@
       "/HDMI.D2_P": [
         "DP_100R"
       ],
-      "/USB HUB/5V0_USB_1": [
-        "DP_90R"
-      ],
-      "/USB HUB/5V0_USB_2": [
-        "DP_90R"
-      ],
-      "/USB HUB/5V0_USB_3": [
-        "DP_90R"
-      ],
-      "/USB HUB/5V0_USB_4": [
-        "DP_90R"
-      ],
       "/USB HUB/USB_UP.USB_DN": [
         "DP_90R"
       ],
@@ -629,12 +626,12 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "../ConDock output files/PCB_PDF/",
       "specctra_dsn": "",
       "step": "../ConDock output files/STEP/ConDock_Kicad.step",
       "vrml": ""
     },
-    "page_layout_descr_file": "kicad-embed://Intellitrol_2025_A4.kicad_wks"
+    "page_layout_descr_file": "kicad-embed://Intellitrol_2025_A3.kicad_wks"
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -642,7 +639,7 @@
       "method": 0,
       "sort_order": 0
     },
-    "bom_export_filename": "${PROJECTNAME}.csv",
+    "bom_export_filename": "..\\ConDock output files\\BOM\\ConDock_Kicad-1_00-0A-BOM.csv",
     "bom_fmt_presets": [],
     "bom_fmt_settings": {
       "field_delimiter": ",",
@@ -697,12 +694,36 @@
           "group_by": true,
           "label": "Exclude from Simulation",
           "name": "${EXCLUDE_FROM_SIM}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
           "label": "Exclude from Position Files",
           "name": "${EXCLUDE_FROM_POS_FILES}",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer Part Number",
+          "name": "Manufacturer Part Number",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Distributor",
+          "name": "Distributor",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Distributor Part Number",
+          "name": "Distributor Part Number",
           "show": true
         },
         {
@@ -715,15 +736,357 @@
           "group_by": false,
           "label": "Datasheet",
           "name": "Datasheet",
-          "show": true
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Contact Length (Total)",
+          "name": "Contact Length (Total)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Contact Material",
+          "name": "Contact Material",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Core Material",
+          "name": "Core Material",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Current (Rated)",
+          "name": "Current (Rated)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Current (Sat)",
+          "name": "Current (Sat)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Current Rating",
+          "name": "Current Rating",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "DCR",
+          "name": "DCR",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Dielectric",
+          "name": "Dielectric",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Dimensions",
+          "name": "Dimensions",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Frequency",
+          "name": "Frequency",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Gender",
+          "name": "Gender",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Hold Current",
+          "name": "Hold Current",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "I(pp)",
+          "name": "I(pp)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Impedance",
+          "name": "Impedance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Inductance",
+          "name": "Inductance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Input",
+          "name": "Input",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Input Voltage (Max)",
+          "name": "Input Voltage (Max)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Input Voltage (Min)",
+          "name": "Input Voltage (Min)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Leakage Current",
+          "name": "Leakage Current",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Load Capacitance",
+          "name": "Load Capacitance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Load Voltage",
+          "name": "Load Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Loop Control",
+          "name": "Loop Control",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Max Current",
+          "name": "Max Current",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Mounting Type",
+          "name": "Mounting Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Operating Temperature",
+          "name": "Operating Temperature",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Output",
+          "name": "Output",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Output Configuration",
+          "name": "Output Configuration",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Output Current",
+          "name": "Output Current",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Output Voltage",
+          "name": "Output Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Package",
+          "name": "Package",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Pitch",
+          "name": "Pitch",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Positions",
+          "name": "Positions",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Power",
+          "name": "Power",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "RDS(on)",
+          "name": "RDS(on)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Rows",
+          "name": "Rows",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Shielding",
+          "name": "Shielding",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Shrouding",
+          "name": "Shrouding",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Stability",
+          "name": "Stability",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Supply Voltage",
+          "name": "Supply Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Temperature Coefficient",
+          "name": "Temperature Coefficient",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Termination",
+          "name": "Termination",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Time to Trip",
+          "name": "Time to Trip",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Tolerance",
+          "name": "Tolerance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Trip Current",
+          "name": "Trip Current",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Type",
+          "name": "Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "V(br)",
+          "name": "V(br)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "V(cl)",
+          "name": "V(cl)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "V(f)",
+          "name": "V(f)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "V(r)",
+          "name": "V(r)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "V(z)",
+          "name": "V(z)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Voltage",
+          "name": "Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Voltage Rating",
+          "name": "Voltage Rating",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Contact Finish",
+          "name": "Contact Finish",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Component Class",
+          "name": "Component Class",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Capacitance",
+          "name": "Capacitance",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
-      "sort_field": "Reference"
+      "sort_field": "Manufacturer"
     },
     "bus_aliases": {
       "HDMI": [
@@ -781,7 +1144,7 @@
         "uuid": "7447b813-60e2-4d33-92c0-c456d00566b2"
       }
     ],
-    "used_designators": "#PWR1-58,#PWR77,#PWR106-107,#PWR113-114,#PWR165,#PWR186,#PWR218,#PWR270-271,#PWR274-275,#PWR277-278,#PWR280,#PWR285,#PWR288-293,#PWR369,#PWR399-401,C1-51,C64,C66,C69-70,C106,C114,C123,C168-169,C173-174,C178-179,C181-182,C187-188,C242,C245,D1-10,D31-32,F1-4,FID1-3,HOLE4-9,J1-8,L1-3,R1-28,R37,R252-253,R255-256,R260-261,R263-264,TP9,TP11-12,U1-7,U9-10,U13-14,Y1",
+    "used_designators": "#PWR1-58,#PWR77,#PWR106-107,#PWR113-114,#PWR165,#PWR186,#PWR218,#PWR270-271,#PWR274-275,#PWR277-278,#PWR280,#PWR285,#PWR288-293,#PWR369,#PWR399-401,C1-51,C64,C66,C69-70,C106,C114,C123,C168-169,C173-174,C178-179,C181-182,C187-188,C242,C245,D1-10,D31-32,F1-4,FID1-3,HOLE4-9,J1-8,L1-3,R1-29,R37,R252-253,R255-256,R260-261,R263-264,TP9,TP11-12,U1-7,U9-10,U13-14,Y1",
     "variants": []
   },
   "sheets": [

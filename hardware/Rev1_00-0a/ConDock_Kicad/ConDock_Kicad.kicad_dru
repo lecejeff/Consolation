@@ -9,7 +9,7 @@
 	(constraint diff_pair_gap (min 0.127mm)(opt 0.1379mm))
 	(constraint diff_pair_uncoupled (max 15mm))
 	(constraint track_width (min 0.127mm)(opt 0.1668mm))
-	(constraint skew (min -0.3mm)(max 0.3mm))
+	(constraint skew (opt 0.3mm))
 	(constraint clearance (min 0.05mm))
 )
 
@@ -21,7 +21,7 @@
 	(constraint diff_pair_gap (min 0.127mm)(opt 0.1407mm))
 	(constraint diff_pair_uncoupled (max 15mm))
 	(constraint track_width (min 0.127mm)(opt 0.164mm))
-	(constraint skew (min -0.3mm)(max 0.3mm))
+	(constraint skew (opt 0.3mm))
 	(constraint clearance (min 0.05mm))
 )
 

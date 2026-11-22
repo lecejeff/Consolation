@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "ConDock [Con]solation [Doc]king")
-		(date "2026-11-21")
+		(date "2026-11-22")
 		(rev "1.00-0A")
 		(comment 1 "Jean-Francois Bilodeau")
 		(comment 2 "P.Eng #6022173")
@@ -15,7 +15,7 @@
 		(comment 5 "KiCad Rev 10.0")
 		(comment 6 "Jean-Francois Bilodeau")
 		(comment 7 "Not Applicable")
-		(comment 8 "In Design")
+		(comment 8 "In Review")
 		(comment 9 "ConDock_1.00-0A_BOM")
 	)
 	(lib_symbols
@@ -4920,7 +4920,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "USB Type C PD --> Consolation\nSend - USB Dock data\nReceive - VBUS + CC lines\nPlus"
+	(text "USB Type C PD --> Consolation\nSend - USB Dock data\nReceive - VBUS + CC lines"
 		(exclude_from_sim no)
 		(at 128.524 72.39 0)
 		(effects
@@ -4953,7 +4953,7 @@
 		)
 		(uuid "c2ec0731-749e-4e50-ba32-e1464c835a56")
 	)
-	(text "USB Type C PD --> Consolation\nSend - No data\nSend - VBUS + CC lines\nReceptacle"
+	(text "USB Type C PD --> ConDock\nSend - VBUS + CC lines\nReceive - NA"
 		(exclude_from_sim no)
 		(at 33.02 72.136 0)
 		(effects
@@ -8003,7 +8003,7 @@
 		(dnp no)
 		(polyline
 			(pts
-				(xy 214.63 100.33) (xy 231.14 100.33) (xy 231.14 107.315) (xy 214.63 107.315)
+				(xy 214.63 101.6) (xy 231.14 101.6) (xy 231.14 106.045) (xy 214.63 106.045)
 			)
 			(stroke
 				(width 0)
@@ -8060,7 +8060,7 @@
 		(dnp no)
 		(polyline
 			(pts
-				(xy 214.63 133.985) (xy 231.14 133.985) (xy 231.14 140.97) (xy 214.63 140.97)
+				(xy 214.63 135.255) (xy 231.14 135.255) (xy 231.14 139.7) (xy 214.63 139.7)
 			)
 			(stroke
 				(width 0)
@@ -8079,7 +8079,7 @@
 		(dnp no)
 		(polyline
 			(pts
-				(xy 214.63 32.385) (xy 231.14 32.385) (xy 231.14 39.37) (xy 214.63 39.37)
+				(xy 214.63 33.655) (xy 231.14 33.655) (xy 231.14 38.1) (xy 214.63 38.1)
 			)
 			(stroke
 				(width 0)
@@ -8098,7 +8098,7 @@
 		(dnp no)
 		(polyline
 			(pts
-				(xy 214.63 66.04) (xy 231.14 66.04) (xy 231.14 73.025) (xy 214.63 73.025)
+				(xy 214.63 67.31) (xy 231.14 67.31) (xy 231.14 71.755) (xy 214.63 71.755)
 			)
 			(stroke
 				(width 0)
@@ -8113,17 +8113,17 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 214.63 133.985 0)
+		(at 214.63 139.7 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "0b01606e-155c-4e83-a7fa-e2f589ed0426")
 		(property "Netclass" "DP_90R"
-			(at 215.3285 131.445 0)
+			(at 215.3285 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8134,7 +8134,7 @@
 			)
 		)
 		(property "Component Class" "USB2"
-			(at 215.3285 132.9055 0)
+			(at 215.3285 140.7795 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8149,17 +8149,17 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 214.63 32.385 0)
+		(at 214.63 38.1 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "ad3ecc9f-e543-4505-9ff1-c07e45bc6073")
 		(property "Netclass" "DP_90R"
-			(at 215.3285 29.845 0)
+			(at 215.3285 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8170,7 +8170,7 @@
 			)
 		)
 		(property "Component Class" "USB2"
-			(at 215.3285 31.3055 0)
+			(at 215.3285 39.1795 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8185,17 +8185,17 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 214.63 100.33 0)
+		(at 214.63 106.045 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "be75dab2-5985-4548-9573-6278f7a4c388")
 		(property "Netclass" "DP_90R"
-			(at 215.3285 97.79 0)
+			(at 215.3285 108.585 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8206,7 +8206,7 @@
 			)
 		)
 		(property "Component Class" "USB2"
-			(at 215.3285 99.2505 0)
+			(at 215.3285 107.1245 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8293,17 +8293,17 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 214.63 66.04 0)
+		(at 214.63 71.755 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "ed4cd192-618c-41f0-909c-37466f917b5b")
 		(property "Netclass" "DP_90R"
-			(at 215.3285 63.5 0)
+			(at 215.3285 74.295 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8314,7 +8314,7 @@
 			)
 		)
 		(property "Component Class" "USB2"
-			(at 215.3285 64.9605 0)
+			(at 215.3285 72.8345 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14503,16 +14503,6 @@
 				(justify left top)
 			)
 		)
-		(pin "5V0_USB_3" output
-			(at 160.02 90.805 0)
-			(uuid "01339af9-5c60-44d8-97c0-12024ee34507")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "USB_UP{USB2}" bidirectional
 			(at 139.7 78.105 180)
 			(uuid "44897e2a-4edf-42cd-97cd-99af3ff0a094")
@@ -14543,16 +14533,6 @@
 				(justify right)
 			)
 		)
-		(pin "5V0_USB_4" output
-			(at 160.02 95.885 0)
-			(uuid "b238d66a-4377-4d14-bf04-762e48926980")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "USB_3{USB2}" bidirectional
 			(at 160.02 93.345 0)
 			(uuid "bfc322eb-9364-4d4a-b2b7-3c201eab5970")
@@ -14563,29 +14543,49 @@
 				(justify right)
 			)
 		)
-		(pin "5V0_USB_1" output
-			(at 160.02 80.645 0)
-			(uuid "ea0d3141-30c5-4466-8f55-7e81c889a2f3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "5V0_USB_2" output
-			(at 160.02 85.725 0)
-			(uuid "32f5cece-da6d-46ea-8107-d637274181b5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "USB_4{USB2}" bidirectional
 			(at 160.02 98.425 0)
 			(uuid "e0b464db-3aab-4d7c-96f9-0228f152e396")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "5V0_P4" output
+			(at 160.02 95.885 0)
+			(uuid "55a23838-fff3-4e71-be00-2252574f8a9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "5V0_P1" output
+			(at 160.02 80.645 0)
+			(uuid "d735ab11-b10d-4785-872d-5245924a6a9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "5V0_P3" output
+			(at 160.02 90.805 0)
+			(uuid "2a8243c6-aa30-46c0-be15-5c45e9243980")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "5V0_P2" output
+			(at 160.02 85.725 0)
+			(uuid "2d42af7f-fb0f-478f-b8b0-16a2ac30d269")
 			(effects
 				(font
 					(size 1.27 1.27)
