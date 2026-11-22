@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\jeanf\\Desktop\\Git\\Consolation\\hardware\\Rev1_00-0a\\ConDock_Kicad\\ConDock_Kicad.kicad_sch")
-		(date "2026-11-22T10:01:31")
+		(date "2026-11-22T10:48:30")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -1404,54 +1404,6 @@
 				(tstamps "/")
 			)
 			(tstamps "642a3ccf-d982-4df8-9813-e056a8ef4000")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "HOLE7")
-			(value "~")
-			(footprint "footprint:NPTH_M2")
-			(fields
-				(field
-					(name "Footprint") "footprint:NPTH_M2")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "KiCad_Lib_Symbols")
-				(part "NPTH_M2")
-				(description "")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "ConDock_Kicad.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
-			)
-			(property
-				(name "dnp")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "0d3f2f67-51a0-44eb-9511-6da58ed75cdd")
 			(units
 				(unit
 					(name "A")
@@ -17250,7 +17202,7 @@
 			(node
 				(ref "J8")
 				(pin "0")
-				(pinfunction "MT1_0")
+				(pinfunction "MT2_0")
 				(pintype "power_in")
 			)
 			(node
