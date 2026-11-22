@@ -1,0 +1,34 @@
+Drill report for ConDock_Kicad.kicad_pcb
+Created on 2026-11-22T10:05:33
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  B.Cu                      back
+
+
+Drill file 'ConDock_Kicad-PTH-drl.gbr' contains
+    plated through holes:
+    =============================================================
+    T1  0.200mm  0.0079"  (6 holes))
+    T2  0.300mm  0.0118"  (342 holes))
+    T3  0.300mm  0.0118"  (5 holes))
+    T4  0.500mm  0.0197"  (7 holes)  (with 7 slots)
+    T5  0.700mm  0.0276"  (55 holes))
+    T6  0.900mm  0.0354"  (4 holes)  (with 4 slots)
+    T7  1.000mm  0.0394"  (4 holes)  (with 4 slots)
+    T8  2.300mm  0.0906"  (8 holes))
+
+    Total plated holes count 431
+
+
+Drill file 'ConDock_Kicad-NPTH-drl.gbr' contains
+    unplated through holes:
+    =============================================================
+    T1  0.650mm  0.0256"  (2 holes)  (with 1 slot)
+    T2  0.750mm  0.0295"  (2 holes))
+    T3  2.600mm  0.1024"  (7 holes))
+
+    Total unplated holes count 11
