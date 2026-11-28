@@ -1,0 +1,68 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2835";
+
+    /* 1. Enable the I2S interface */
+    fragment@0 {
+        target = <&rp1_i2s1>;
+        __overlay__ {
+            status = "okay";
+        };
+    };
+
+    /* 2. Define the fixed MCLK oscillator */
+    fragment@1 {
+        target-path = "/";
+        __overlay__ {
+            nau8822_mclk: nau8822-mclk {
+                compatible = "fixed-clock";
+                #clock-cells = <0>;
+                clock-frequency = <12000000>;
+            };
+        };
+    };
+
+    /* 3. Register the NAU88C22 on the I2C bus */
+    fragment@2 {
+        target = <&i2c2>;
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+            status = "okay";
+
+            nau8822: nau8822@1a {
+                compatible = "nuvoton,nau8822";
+                reg = <0x1a>;
+                #sound-dai-cells = <0>;
+                clocks = <&nau8822_mclk>;
+                clock-names = "mclk";
+            };
+        };
+    };
+
+    /* 4. Link the CPU I2S controller and Codec via simple-audio-card */
+    fragment@3 {
+        target = <&sound>;
+        __overlay__ {
+            compatible = "simple-audio-card";
+            simple-audio-card,name = "NAU88C22-Audio";
+            simple-audio-card,format = "i2s";
+            status = "okay";
+
+            /* Codec provides BCLK and LRCLK (SoC is clock consumer) */
+            simple-audio-card,bitclock-master = <&codec_dai>;
+            simple-audio-card,frame-master = <&codec_dai>;
+
+            simple-audio-card,cpu {
+                sound-dai = <&rp1_i2s1>;
+            };
+
+            codec_dai: simple-audio-card,codec {
+                sound-dai = <&nau8822>;
+                system-clock-frequency = <12000000>;
+            };
+        };
+    };
+};

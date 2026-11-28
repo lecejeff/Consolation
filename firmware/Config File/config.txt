@@ -22,10 +22,14 @@ CONFIG_REGULATOR_FIXED_VOLTAGE=y
 # Compute Module 5 has I2C2 on GPIO [4..5] on ALT function 3
 gpio=4=a3			# SDA2
 gpio=5=a3			# SCL2
-gpio=12=op,dh		# By default turn on backlight on BL_PWM
 dtoverlay=i2c2
-dtoverlay=sn65dsi84
+
+# Overlay for Texas Instruments BQ25640 USB Type C PD charger
 dtoverlay=bq25640
+
+# Overlay for SN65DSI84 MIPI-DSI to LVDS bridge
+dtoverlay=sn65dsi84
+gpio=12=op,dh		# By default turn on backlight on BL_PWM
 
 # overlay for the RTC (MCP7940)
 dtoverlay=i2c-rtc,mcp7940x,i2c2
@@ -36,7 +40,7 @@ gpio=18=a4			#pcm0_clk
 gpio=19=a4			#pcm0_fs
 gpio=20=a4			#pcm0_din
 gpio=21=a4			#pcm0_dout
-dtoverly=rp1-i2s1=on
+#dtoverlay=rp1_i2s1
 dtoverlay=nau88c22
 
 # GPIO Overlay for BQ25640 inputs and outputs
