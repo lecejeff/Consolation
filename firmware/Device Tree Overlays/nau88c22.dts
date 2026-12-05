@@ -44,36 +44,38 @@
     };
 
     /* 4. Link RP1 I2S1 and NAU88C22 via simple-audio-card */
-    fragment@3 {
-        target = <&sound>;
-        __overlay__ {
-            compatible = "simple-audio-card";
-            simple-audio-card,name = "NAU88C22-Audio";
-            simple-audio-card,format = "i2s";
-            status = "okay";
+	fragment@3 {
+		target-path = "/";
+		__overlay__ {
 
-            /* NAU88C22 drives BCLK and LRCK; CM5 I2S1 is consumer */
-            simple-audio-card,bitclock-master = <&codec_dai>;
-            simple-audio-card,frame-master = <&codec_dai>;
+			nau_sound: nau-sound {
+				status = "okay";
+				compatible = "simple-audio-card";
 
-            simple-audio-card,widgets =
-                "Headphone", "Headphone Jack",
-                "Speaker", "Speaker";
+				simple-audio-card,name = "NAU88C22-Audio";
+				simple-audio-card,format = "i2s";
 
-            simple-audio-card,routing =
-                "Headphone Jack", "LHP",
-                "Headphone Jack", "RHP",
-                "Speaker", "LSPK",
-                "Speaker", "RSPK";
+				simple-audio-card,bitclock-master = <&codec_dai>;
+				simple-audio-card,frame-master = <&codec_dai>;
 
-            cpu_dai: simple-audio-card,cpu {
-                sound-dai = <&i2s_clk_consumer>;
-            };
+				simple-audio-card,widgets =
+					"Headphone", "Headphone Jack",
+					"Speaker", "Speaker";
 
-            codec_dai: simple-audio-card,codec {
-                sound-dai = <&nau88c22>;
-                system-clock-frequency = <12000000>;
-            };
-        };
-    };
+				simple-audio-card,routing =
+					"Headphone Jack", "LHP",
+					"Headphone Jack", "RHP",
+					"Speaker", "LSPK",
+					"Speaker", "RSPK";
+
+				cpu_dai: simple-audio-card,cpu {
+					sound-dai = <&i2s_clk_consumer>;
+				};
+
+				codec_dai: simple-audio-card,codec {
+					sound-dai = <&nau88c22>;
+				};
+			};
+		};
+	};
 };
