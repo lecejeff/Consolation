@@ -21,7 +21,7 @@
 	fragment@0 {
 		target-path = "/";
 		__overlay__ {
-
+			
 			panel: panel {
 				compatible = "panel-lvds";
 
@@ -29,7 +29,7 @@
 				width-mm = <108>;
 				height-mm = <64>;
 
-				data-mapping = "vesa-24";
+				data-mapping = "jeida-18"; /* Was vesa-24 in 8bpp mode */
 
 				/* RVT50HQLFWN00 */
 				/* 800 x 480 pixels  */
