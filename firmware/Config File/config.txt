@@ -20,44 +20,53 @@ CONFIG_REGULATOR_FIXED_VOLTAGE=y
 #	BQ25640		(Type C PD battery charger)	at address xD6/xD7
 #	RP2350A		(Microcontroller)			at address *TBD*
 # Compute Module 5 has I2C2 on GPIO [4..5] on ALT function 3
-gpio=4=a3			# SDA2
-gpio=5=a3			# SCL2
+gpio=4=a3			
+gpio=5=a3
 dtoverlay=i2c2
 
 # Overlay for Texas Instruments BQ25640 USB Type C PD charger
 dtoverlay=bq25640
 
 # Overlay for SN65DSI84 MIPI-DSI to LVDS bridge
+# By default turn on backlight on BL_PWM
 dtoverlay=sn65dsi84
-gpio=12=op,dh		# By default turn on backlight on BL_PWM
+gpio=12=op,dh		
 
 # overlay for the RTC (MCP7940)
 dtoverlay=i2c-rtc,mcp7940x,i2c2
 
 # Overlay for gpios related to I2S on Compute Module 5
 # Compute Module 5 has I2S[1] slave on GPIO [18..21] on ALT function 4
-gpio=18=a4			#pcm0_clk
-gpio=19=a4			#pcm0_fs
-gpio=20=a4			#pcm0_din
-gpio=21=a4			#pcm0_dout
+gpio=18=a4
+gpio=19=a4
+gpio=20=a4
+gpio=21=a4
 #dtoverlay=rp1_i2s1
 dtoverlay=nau88c22
 
 # GPIO Overlay for BQ25640 inputs and outputs
-gpio=6=ip			# GPIO6 as input connected to BQ25640 INT# output
-gpio=22=ip			# GPIO22 as input connected to BQ25640 PG# output
-gpio=25=op,dl		# GPIO25 as output connected to BQ25640 #CE input
-
+# GPIO6 as input connected to BQ25640 INT# output
+# GPIO22 as input connected to BQ25640 PG# output
+# GPIO25 as output connected to BQ25640 #CE input
+gpio=6=ip			
+gpio=22=ip			
+gpio=25=op,dl	
+	
 # GPIO Overlay for Volume UP / Down buttons
-gpio=13=ip			# GPIO13 as input connected to Volume Down button
-gpio=16=ip			# GPIO16 as input connected to Volume Up button
+# GPIO13 as input connected to Volume Down button
+# GPIO16 as input connected to Volume Up button
+gpio=13=ip
+gpio=16=ip
 
 # GPIO Overlay for software-controlled shutdown of CM5
-gpio=23=op,dl		# GPIO23 as output controlling a FET to shutdown CM5		(GPIO23 = 0 = RUN, GPIO23 = 1 = SHUTDOWN)
+# GPIO23 as output controlling a FET to shutdown CM5 (GPIO23 = 0 = RUN, GPIO23 = 1 = SHUTDOWN)
+gpio=23=op,dl		
 
 # GPIO Overlay for RP2350A assisted HW or SW reset
-gpio=10=op,dl		# GPIO10 as output controlling a FET to select boot mode 	(GPIO10 = 0 = FLASH, GPIO10 = 1 = USB)
-gpio=26=op,dl		# GPIO26 as output controlling a FET to reset RP2350A		(GPIO26 = 0 = RUN, GPIO26 = 1 = RESET)
+# GPIO10 as output controlling a FET to select boot mode (GPIO10 = 0 = FLASH, GPIO10 = 1 = USB)
+# GPIO26 as output controlling a FET to reset RP2350A (GPIO26 = 0 = RUN, GPIO26 = 1 = RESET)
+gpio=10=op,dl		
+gpio=26=op,dl		
 
 # Enable audio (loads snd_bcm2835)
 dtparam=audio=on
