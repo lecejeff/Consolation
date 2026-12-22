@@ -1,0 +1,25 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2712";
+
+    fragment@0 {
+        target = <&rp1_eth>;
+        __overlay__ {
+            status = "disabled";
+        };
+    };
+
+    fragment@1 {
+        target = <&rp1_gpio>;
+        __overlay__ {
+            eth_phy_reset_hog {
+                gpio-hog;
+                gpios = <32 0>; /* RP1 GPIO 32, active high */
+                output-low;     /* Hold PHY nRESET asserted (LOW) */
+                line-name = "eth-phy-reset";
+            };
+        };
+    };
+};

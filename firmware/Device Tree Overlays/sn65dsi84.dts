@@ -26,9 +26,10 @@
 				compatible = "pwm-backlight";
 				/* Channel 0 (GPIO12), 50,000 ns period (20 kHz for TPS61169), normal polarity */
 				pwms = <&rp1_pwm0 0 50000 0>;
-				brightness-levels = <0 4 8 16 32 64 128 255>;
-				num-interpolated-steps = <16>;
-				default-brightness-level = <128>;
+				/* 0% to 100% duty cycle in 10% steps (indices 0 to 10) */
+				brightness-levels = <0 10 20 30 40 50 60 70 80 90 100>;
+				/* Index 5 corresponds to 50% duty cycle */
+				default-brightness-level = <5>;
 				status = "okay";
 			};
 
