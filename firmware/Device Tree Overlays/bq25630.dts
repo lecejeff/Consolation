@@ -1,0 +1,41 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2712";
+
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            bat: battery {
+                compatible = "simple-battery";
+                charge-full-design-microamp-hours = <3000000>;
+                constant-charge-current-max-microamp = <1000000>;
+                constant-charge-voltage-max-microvolt = <4200000>;
+                charge-term-current-microamp = <100000>;
+                precharge-current-microamp = <150000>;
+                voltage-min-design-microvolt = <3520000>;
+            };
+        };
+    };
+
+    fragment@1 {
+        target = <&i2c2>;
+        __overlay__ {
+            status = "okay";
+            #address-cells = <1>;
+            #size-cells = <0>;
+            clock-frequency = <100000>;
+            pinctrl-names = "default";
+
+            bq25630: charger@6b {
+                compatible = "ti,bq25630";
+                reg = <0x6b>;
+                monitored-battery = <&bat>;
+
+                interrupt-parent = <&rp1_gpio>;
+                interrupts = <6 2>; /* GPIO 6, IRQ_TYPE_EDGE_FALLING */
+            };
+        };
+    };
+};

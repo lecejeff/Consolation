@@ -4,6 +4,7 @@
  * aBUGSworsnightmare 20250731
  *
  * Edited for Consolation by Jean-Francois Bilodeau, P.Eng on 2026-11-07
+ * Updated with CM5 RP1 PWM0_0 (GPIO12) backlight control for TPS61169
  *
  * Consolation uses SN65DSI84 on DSI1 with up to 4x DSI lanes and 1x 4-lane LVDS output on LVDS_A. 
  * The DSI bridge is controlled through I2C2 on CM5 and doesn't have a dedicated enable input.
@@ -16,14 +17,24 @@
 /plugin/;
 
 / {
-	compatible = "brcm,bcm2835";
+	compatible = "brcm,bcm2712";
 
 	fragment@0 {
 		target-path = "/";
 		__overlay__ {
-			
+			backlight: backlight {
+				compatible = "pwm-backlight";
+				/* Channel 0 (GPIO12), 50,000 ns period (20 kHz for TPS61169), normal polarity */
+				pwms = <&rp1_pwm0 0 50000 0>;
+				brightness-levels = <0 4 8 16 32 64 128 255>;
+				num-interpolated-steps = <16>;
+				default-brightness-level = <128>;
+				status = "okay";
+			};
+
 			panel: panel {
 				compatible = "panel-lvds";
+				backlight = <&backlight>;
 
 				/* Physical dimensions of active area */
 				width-mm = <108>;
@@ -50,9 +61,9 @@
 				};
 
 				port {
-				    panel_in_lvds: endpoint {
-				        remote-endpoint = <&bridge_out>;
-				    };
+					panel_in_lvds: endpoint {
+						remote-endpoint = <&bridge_out>;
+					};
 				};
 			};
 		};
@@ -72,23 +83,23 @@
 				reg = <0x2c>;	/* 7-bit I2C address when ADDR = 0 */
 				ports {
 					#address-cells = <1>;
-				    	#size-cells = <0>;
+					#size-cells = <0>;
 
-			    		port@0 {
+					port@0 {
 						reg = <0>;
 						bridge_in: endpoint {
-				    			remote-endpoint = <&dsi_out_port>;
-				    			// 3-lane DSI is fine here
-				    			data-lanes = <0 1 2>;
+							remote-endpoint = <&dsi_out_port>;
+							// 3-lane DSI is fine here
+							data-lanes = <0 1 2>;
 						};
-		    			};
+					};
 
-				    	port@2 {
+					port@2 {
 						reg = <2>;
 						bridge_out: endpoint {
-					    		remote-endpoint = <&panel_in_lvds>;
+							remote-endpoint = <&panel_in_lvds>;
 						};
-		    			};
+					};
 				};
 			};
 		};
@@ -106,6 +117,26 @@
 					data-lanes = <0 1 2>;
 				};
 			};
+		};
+	};
+
+	fragment@3 {
+		target = <&rp1_gpio>;
+		__overlay__ {
+			pwm_bl_pins: pwm_bl_pins {
+				pins = "gpio12";
+				function = "pwm0";
+				bias-disable;
+			};
+		};
+	};
+
+	fragment@4 {
+		target = <&rp1_pwm0>;
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <&pwm_bl_pins>;
+			status = "okay";
 		};
 	};
 };
